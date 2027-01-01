@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f97316" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Antarkan" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Antarkan - Kurir &amp; Jastip Desa</title>
+  <link id="pwaIcon" rel="icon" type="image/svg+xml" href="" />
+  <link id="appleIcon" rel="apple-touch-icon" href="" />
+  <link id="pwaManifest" rel="manifest" href="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #f97316;
+      --primary-dark: #ea580c;
+      --primary-light: #fff7ed;
+      --primary-border: #fdba74;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --green-light: #f0fdf4;
+      --green-border: #86efac;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #fff7ed 0%, #f8fafc 220px);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px 12px 40px;
+      min-height: 100vh;
+    }
+
+    .app { max-width: 480px; margin: 0 auto; }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 18px 16px;
+      border-radius: 22px;
+      box-shadow: 0 12px 28px rgba(249, 115, 22, 0.28);
+      margin-bottom: 14px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      background: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      padding: 2px;
+    }
+
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-sub { font-size: 0.76rem; font-weight: 700; opacity: 0.95; margin-top: 2px; }
+
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .btn-role {
+      background: #fff;
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+
+    input[readonly] {
+      background: #f1f5f9 !important;
+      color: #475569 !important;
+      cursor: not-allowed;
+      border-color: #cbd5e1 !important;
+    }
+
+    .login-card {
+      background: var(--card);
+      border: 1.5px solid var(--primary-border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .login-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .login-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .status-dot.off { background: #f87171; box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.35); }
+
+    /* Notif Proses Pelanggan (Biru -> Kuning -> Hijau) */
+    .notif-banner {
+      display: none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1.5px solid #93c5fd;
+      background: #eff6ff;
+      color: #1e40af;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    .notif-banner.show { display: block; }
+    .notif-banner.tiba { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+    .notif-banner.selesai { background: #f0fdf4; border-color: #86efac; color: #166534; }
+    .notif-banner-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .notif-btn {
+      background: #f59e0b;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Alert OFF */
+    .off-warning {
+      display: none;
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      color: #991b1b;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .off-warning.show { display: block; }
+
+    /* Banner Install PWA */
+    .pwa-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 1.5px solid var(--primary-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.12);
+    }
+    .pwa-banner.show { display: flex; }
+    .pwa-banner-text { font-size: 0.8rem; font-weight: 800; color: var(--text); line-height: 1.3; }
+    .pwa-banner-text span { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+    .btn-install {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #ffedd5;
+      padding: 6px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      border: 1px solid #fed7aa;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 11px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(249, 115, 22, 0.28);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Section Title */
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 16px 2px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title.green { color: var(--green-dark); }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+    .step-badge.green { background: var(--green); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .choice-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 15px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      user-select: none;
+    }
+    .choice-card .icon { font-size: 1.5rem; display: block; margin-bottom: 4px; }
+    .choice-card .title { font-size: 0.85rem; font-weight: 800; color: var(--text); display: block; }
+    .choice-card .desc { font-size: 0.74rem; font-weight: 700; color: var(--muted); display: block; margin-top: 2px; }
+
+    .choice-card.service.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.16);
+    }
+    .choice-card.service.active .title { color: var(--primary-dark); }
+
+    .choice-card.green-theme { border-color: #dcfce7; }
+    .choice-card.green-theme.active {
+      border-color: var(--green);
+      background: var(--green-light);
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.14);
+    }
+    .choice-card.green-theme.active .title { color: var(--green-dark); }
+
+    .extra-box {
+      display: none;
+      margin-top: 10px;
+      background: var(--green-light);
+      border: 1.5px solid var(--green-border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .extra-box.show { display: block; }
+
+    .form-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border);
+    }
+    .form-card.green-card {
+      border-color: var(--green-border);
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 70px);
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group:last-child { margin-bottom: 0; }
+
+    label.field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .green-card label.field-label { color: var(--green-dark); }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .green-card input, .green-card select, .green-card textarea {
+      border-color: #bbf7d0;
+      background: #fafffb;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .helper-text { font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-top: 5px; }
+
+    .security-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--green-light);
+      border: 1.5px dashed var(--green);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 4px;
+    }
+    .security-question { font-size: 0.84rem; font-weight: 800; color: var(--green-dark); }
+    .security-input { width: 82px !important; text-align: center; font-size: 1rem !important; font-weight: 800 !important; }
+
+    .total-breakdown {
+      background: var(--card);
+      border: 2px solid #fed7aa;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin: 14px 0 10px;
+      box-shadow: var(--shadow);
+    }
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 5px 0;
+    }
+    .breakdown-row span:last-child { color: var(--text); font-weight: 800; }
+    .breakdown-row.grand-total {
+      border-top: 1.5px dashed var(--border);
+      margin-top: 6px;
+      padding-top: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .breakdown-row.grand-total .val { color: var(--primary-dark); font-size: 1.08rem; font-weight: 800; }
+
+    .badge-lunas {
+      background: #dcfce7; color: var(--green-dark);
+      font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-right: 4px;
+    }
+    .badge-cod {
+      background: #ffedd5; color: var(--primary-dark);
+      font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-right: 4px;
+    }
+
+    .warning-order {
+      background: #fef2f2;
+      border: 1.5px solid #fecaca;
+      color: #b91c1c;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      border-radius: 15px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(249, 115, 22, 0.3);
+      transition: transform 0.15s ease;
+    }
+    .btn-wa:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .info-banner {
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary-border);
+      color: #9a3412;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* Kurir Dashboard */
+    .kurir-tools {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .tool-btn {
+      position: relative;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 14px;
+      padding: 10px 6px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .tool-btn .ico { font-size: 1.2rem; }
+    .tool-badge {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+    .tool-badge.show { display: flex; }
+
+    .order-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+    }
+    .order-card.warn { border-color: #f59e0b; background: #fffbeb; }
+    .order-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .order-status {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .order-status.proses { background: #dbeafe; color: #1d4ed8; }
+    .order-status.tiba { background: #fef3c7; color: #b45309; }
+    .order-status.selesai { background: #dcfce7; color: #15803d; }
+
+    .ongkir-box {
+      background: #fff7ed;
+      border: 1.5px solid #fdba74;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+
+    .order-meta {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: #334155;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 900;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 400px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal-box.red-popup {
+      border: 2px solid #ef4444;
+      background: linear-gradient(180deg, #fef2f2 0%, #ffffff 90px);
+      box-shadow: 0 20px 50px rgba(185, 28, 28, 0.28);
+    }
+    .modal-box.red-popup .modal-head h3 {
+      color: #b91c1c;
+    }
+    .modal-box.red-popup .modal-close {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .modal-box.orange-popup {
+      border: 2px solid var(--primary);
+      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 95px);
+      box-shadow: 0 20px 50px rgba(234, 88, 12, 0.28);
+    }
+    .modal-box.orange-popup .modal-head h3 {
+      color: var(--primary-dark);
+    }
+    .modal-box.orange-popup .modal-close {
+      background: #ffedd5;
+      color: var(--primary-dark);
+    }
+    .pin-route-gap {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 2px 0;
+    }
+    .btn-red-login {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(220, 38, 38, 0.26);
+    }
+    .btn-red-login:active {
+      transform: scale(0.98);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .modal-head h3 { font-size: 1rem; font-weight: 800; color: var(--text); }
+    .modal-close {
+      border: none;
+      background: #f1f5f9;
+      color: #334155;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .chat-box {
+      height: 250px;
+      overflow-y: auto;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chat-msg {
+      max-width: 82%;
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .chat-msg.me { align-self: flex-end; background: var(--primary); color: #fff; }
+    .chat-msg.other { align-self: flex-start; background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .chat-meta { font-size: 0.65rem; opacity: 0.8; margin-bottom: 2px; font-weight: 800; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      max-width: 90%;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="42" height="42" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 52 L28 55" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+              <path d="M15 62 L26 61" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+              <path d="M21 71 L29 67" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+              <path d="M76 42 L85 37" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+              <path d="M78 51 L87 50" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+              <path d="M76 60 L84 62" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+              <rect x="37" y="42" width="13" height="12" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" transform="rotate(-10 37 42)"/>
+              <path d="M43 41 L45 53" stroke="#0f172a" stroke-width="2"/>
+              <circle cx="54" cy="49" r="6" fill="#f97316" stroke="#0f172a" stroke-width="2.2"/>
+              <path d="M54 43 Q56 39 58 40" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+              <rect x="61" y="44" width="11" height="11" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="2.4" transform="rotate(14 61 44)"/>
+              <path d="M35 45 C35 30, 62 30, 65 46" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <path d="M33 48 L29 82 C29 85 32 87 36 87 L62 88 C66 88 69 85 69 81 L66 49 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M58 49 L66 49 L69 81 C69 85 66 88 62 88 L59 88 Z" fill="#f97316" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M36 62 Q43 72 52 57" stroke="#f97316" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path d="M38 78 Q46 72 52 79" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path d="M36 50 C36 33, 59 31, 61 50" stroke="#f97316" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <path d="M36 50 C36 33, 59 31, 61 50" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+              <path d="M74 14 L57 20 C51 22 45 26 42 32 C41 34 43 36 45 35 L48 33 L49 38 C49 41 53 41 54 38 L55 36 L57 39 C58 41 62 40 62 37 L63 34 L65 36 C67 37 70 35 69 32 L68 27 L79 22 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M68 26 L78 21" stroke="#f97316" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span>Antarkan</span>
+            <span class="brand-sub" id="brandSubText">Kurir &amp; Jastip</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="status-badge">
+            <span id="statusDot" class="status-dot"></span>
+            <span id="statusText">ON • 05.00–21.00</span>
+          </div>
+          <button type="button" id="btnLogoutHeader" class="btn-role" style="display:none;" onclick="logoutAkun()">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= SATU PINTU MASUK / LOGIN ================= -->
+    <section id="areaLogin" class="login-card">
+      <div style="text-align:center;font-size:2.1rem;margin-bottom:6px;">🔐</div>
+      <h2 class="login-title">Masuk ke Antarkan</h2>
+      <p class="login-desc">
+        Satu pintu untuk <strong>Pelanggan</strong>, <strong>Kurir Terdaftar</strong>, dan <strong>Admin</strong>.<br />
+        Masukkan Nama Lengkap &amp; Nomor WhatsApp aktif.
+      </p>
+
+      <div class="form-group">
+        <label for="gateNama" class="field-label">Nama Lengkap *</label>
+        <input type="text" id="gateNama" placeholder="Contoh: Ibu Ani / Budi" maxlength="60" />
+      </div>
+
+      <div class="form-group">
+        <label for="gateWa" class="field-label">Nomor WhatsApp *</label>
+        <input type="tel" id="gateWa" placeholder="Contoh: 081234567890" maxlength="16" inputmode="tel" />
+      </div>
+
+      <div style="display:grid;gap:8px;margin-top:14px;">
+        <button type="button" class="btn-wa" onclick="prosesLoginSatuPintu('pelanggan')">
+          👤 Masuk sebagai Pelanggan
+        </button>
+        <button type="button" class="btn-secondary" style="background:#0f172a;color:#fff;border:none;padding:12px;" onclick="prosesLoginSatuPintu('kurir')">
+          🛵 Masuk Kurir / Admin
+        </button>
+      </div>
+
+      <p style="font-size:0.72rem;color:var(--muted);text-align:center;margin-top:12px;font-weight:600;">
+        * Login kurir hanya untuk nomor WA yang sudah terdaftar.<br />
+        * Nama &amp; WA pelanggan otomatis terkunci dan sinkron.
+      </p>
+    </section>
+
+    <div id="offWarning" class="off-warning">
+      Di luar jam operasional (05.00 – 21.00 WITA). Pesanan tetap bisa dikirim via WA dan akan diproses saat kurir kembali ON.
+    </div>
+
+    <div id="pwaBanner" class="pwa-banner">
+      <div class="pwa-banner-text">
+        Pasang Aplikasi Antarkan
+        <span>Buka lebih cepat dari layar utama HP</span>
+      </div>
+      <button type="button" id="btnInstallPwa" class="btn-install" onclick="pasangPWA()">Pasang</button>
+    </div>
+
+    <!-- ================= AREA PELANGGAN ================= -->
+    <div id="areaPelanggan">
+      <!-- Banner Status Pesanan (Biru -> Kuning -> Hijau) -->
+      <div id="notifProsesPelanggan" class="notif-banner">
+        <div class="notif-banner-row">
+          <div>
+            <div id="notifProsesJudul" style="font-weight:800;">Status Pesanan</div>
+            <div id="notifProsesPesan" style="font-size:0.76rem;margin-top:2px;"></div>
+          </div>
+          <button type="button" id="btnAksiNotifPelanggan" class="notif-btn" style="display:none;" onclick="bukaPopupBuktiPenerima()">Cek &amp; Setujui</button>
+        </div>
+      </div>
+
+      <!-- Kotak Konfirmasi Ongkir Antar Desa oleh Pelanggan -->
+      <div id="boxKonfirmasiOngkirPelanggan" class="ongkir-box" style="display:none;margin-bottom:14px;">
+        <div id="teksKonfirmasiOngkir" style="font-size:0.8rem;font-weight:700;color:#9a3412;margin-bottom:8px;"></div>
+        <div class="grid-2">
+          <button type="button" class="btn-secondary" onclick="responOngkirPelanggan(false)">Tolak Ongkir</button>
+          <button type="button" class="btn-wa" style="padding:10px;font-size:0.82rem;" onclick="responOngkirPelanggan(true)">Setujui Ongkir</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button type="button" id="tabPesan" class="tab-btn active" onclick="gantiTab('pesan')">Pesan Kurir</button>
+        <button type="button" id="tabDaftar" class="tab-btn" onclick="gantiTab('daftar')">Daftar Jadi Kurir</button>
+      </div>
+
+      <!-- PANEL PESAN KURIR -->
+      <main id="panelPesan" class="panel active">
+        <div class="section-title"><span class="step-badge">1</span> Pilih Layanan</div>
+        <div class="grid-3">
+          <div id="srv1" class="choice-card service active" onclick="pilihLayanan('Antar Paket', 'srv1')">
+            <span class="icon">📦</span>
+            <span class="title">Antar Paket</span>
+            <span class="desc">Barang / Dokumen</span>
+          </div>
+          <div id="srv2" class="choice-card service" onclick="pilihLayanan('Antar Makanan', 'srv2')">
+            <span class="icon">🍱</span>
+            <span class="title">Makanan</span>
+            <span class="desc">Siap Jemput</span>
+          </div>
+          <div id="srv3" class="choice-card service" onclick="pilihLayanan('Titip Belanja', 'srv3')">
+            <span class="icon">🛒</span>
+            <span class="title">Titip Belanja</span>
+            <span class="desc">Pasar / Warung</span>
+          </div>
+        </div>
+
+        <div id="boxTitipBelanja" class="extra-box">
+          <label for="daftarBelanja" class="field-label" style="color: var(--green-dark);">Daftar Pesanan Titip Belanja *</label>
+          <textarea id="daftarBelanja" placeholder="Contoh: Beras 2 liter, telur 1 rak, minyak goreng 1L" maxlength="300" oninput="syncSemua()"></textarea>
+          <div class="helper-text">Tulis daftar barang beserta perkiraan jumlahnya.</div>
+        </div>
+
+        <div class="section-title green"><span class="step-badge green">2</span> Ukuran Paket / Muatan</div>
+        <div class="grid-2">
+          <div id="szRingan" class="choice-card green-theme active" onclick="pilihUkuran('Ringan')">
+            <span class="title">Paket Ringan</span>
+            <span class="desc">Mulai Rp 3.000</span>
+          </div>
+          <div id="szBesar" class="choice-card green-theme" onclick="pilihUkuran('Besar')">
+            <span class="title">Paket Besar / Jauh</span>
+            <span class="desc">Konfirmasi Ongkir</span>
+          </div>
+        </div>
+
+        <div class="section-title green"><span class="step-badge green">3</span> Status Pembayaran Barang</div>
+        <div class="grid-2">
+          <div id="payLunas" class="choice-card green-theme active" onclick="pilihBayar('LUNAS')">
+            <span class="title">Sudah LUNAS</span>
+            <span class="desc">Bayar ongkir saja</span>
+          </div>
+          <div id="payCod" class="choice-card green-theme" onclick="pilihBayar('COD')">
+            <span class="title">COD / Talangi</span>
+            <span class="desc">Bayar di tempat</span>
+          </div>
+        </div>
+
+        <div id="boxCod" class="extra-box">
+          <label for="hargaBarang" class="field-label" style="color: var(--green-dark);">Nominal Harga Barang (Rp) *</label>
+          <input type="number" id="hargaBarang" placeholder="Contoh: 25000" inputmode="numeric" oninput="syncSemua()" />
+          <div class="helper-text">Masukkan total harga barang yang harus ditalangi kurir.</div>
+        </div>
+
+        <div class="section-title green"><span class="step-badge green">4</span> Detail Pengantaran</div>
+        <div class="form-card green-card">
+          <div class="form-group">
+            <label for="namaPemesan" class="field-label">Nama Pemesan (Sinkron Akun) *</label>
+            <input type="text" id="namaPemesan" placeholder="Otomatis dari login" maxlength="60" readonly />
+          </div>
+
+          <div class="form-group">
+            <label for="waPemesan" class="field-label">Nomor WA Pemesan (Sinkron Akun) *</label>
+            <input type="tel" id="waPemesan" placeholder="Otomatis dari login" maxlength="16" readonly />
+            <div class="helper-text">🔒 Nama &amp; Nomor WA terkunci sesuai akun login Anda.</div>
+          </div>
+
+          <div class="row-2 form-group">
+            <div>
+              <label for="wilayahAsal" class="field-label">Desa Jemput</label>
+              <select id="wilayahAsal" onchange="syncSemua()">
+                <option value="Lembang Matene">Lembang Matene</option>
+                <option value="Latodok">Latodok</option>
+                <option value="Garaupa Raya">Garaupa Raya</option>
+                <option value="Buranga">Buranga</option>
+                <option value="Bonto-bonto">Bonto-bonto</option>
+                <option value="Barumbung">Barumbung</option>
+              </select>
+            </div>
+            <div>
+              <label for="wilayahTujuan" class="field-label">Desa Tujuan</label>
+              <select id="wilayahTujuan" onchange="syncSemua()">
+                <option value="Lembang Matene">Lembang Matene</option>
+                <option value="Latodok">Latodok</option>
+                <option value="Garaupa Raya">Garaupa Raya</option>
+                <option value="Buranga">Buranga</option>
+                <option value="Bonto-bonto">Bonto-bonto</option>
+                <option value="Barumbung">Barumbung</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="titikJemput" class="field-label">Titik Jemput / Patokan *</label>
+            <input type="text" id="titikJemput" placeholder="Contoh: Depan Masjid / Kios Ibu Ani" maxlength="100" oninput="syncSemua()" />
+            <div style="display:flex;gap:8px;margin-top:6px;align-items:center;">
+              <button type="button" class="btn-secondary" style="padding:8px 10px;font-size:0.74rem;width:auto;" onclick="pinLokasiGps('jemput')">📍 Pin Lokasi Saya</button>
+              <input type="text" id="pinJemputLink" placeholder="Nama lokasi (cth: Rumah Ani) atau link Maps..." style="font-size:0.74rem;padding:8px 10px;" oninput="updatePinInfo('jemput')" />
+            </div>
+            <div id="infoPinJemput" class="helper-text" style="color:var(--green-dark);display:none;"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="pinTujuanLink" class="field-label">Pin Titik Tujuan Paket (Nama Lokasi / Maps)</label>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="button" class="btn-secondary" style="padding:8px 10px;font-size:0.74rem;width:auto;" onclick="pinLokasiGps('tujuan')">📍 Pin Lokasi Saya</button>
+              <input type="text" id="pinTujuanLink" placeholder="Nama lokasi (cth: Toko Sari) atau link Maps..." style="font-size:0.74rem;padding:8px 10px;" oninput="updatePinInfo('tujuan')" />
+            </div>
+            <div id="infoPinTujuan" class="helper-text" style="color:var(--green-dark);display:none;"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="catatan" class="field-label">Catatan Tambahan (Opsional)</label>
+            <textarea id="catatan" placeholder="Contoh: Paket mudah pecah, titip di pagar" maxlength="200" oninput="syncSemua()"></textarea>
+          </div>
+
+          <div class="security-box">
+            <span class="security-question">Verifikasi: Berapa 2 + 3 ? *</span>
+            <input type="number" id="captchaOrder" class="security-input" placeholder="?" inputmode="numeric" oninput="syncSemua()" />
+          </div>
+        </div>
+
+        <div class="total-breakdown">
+          <div class="breakdown-row">
+            <span>Ukuran Paket</span>
+            <span id="sumUkuran">Paket Ringan</span>
+          </div>
+          <div class="breakdown-row">
+            <span>Ongkos Kirim</span>
+            <span id="sumOngkir">Rp 3.000</span>
+          </div>
+          <div class="breakdown-row">
+            <span>Status Barang</span>
+            <span id="sumStatus"><span class="badge-lunas">LUNAS</span> Rp 0</span>
+          </div>
+          <div class="breakdown-row grand-total">
+            <span>Harga Total</span>
+            <span class="val" id="summaryHarga">Rp 3.000</span>
+          </div>
+        </div>
+
+        <div class="warning-order">
+          ⚠️ <strong>Peringatan:</strong> Mohon tidak sembarang memesan atau menekan tombol perintah jika sedang tidak memakai layanan Antarkan. Orderan dobel otomatis ditolak sistem.
+        </div>
+
+        <button type="button" id="btnKirimOrder" class="btn-wa" onclick="cekOrder()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          Pesan &amp; Konfirmasi via WhatsApp
+        </button>
+
+        <div style="margin-top: 10px;">
+          <button type="button" class="btn-secondary" onclick="bukaModalChat()">
+            💬 Chat Kurir <span id="chatCountPelanggan" style="color:#ef4444;"></span>
+          </button>
+        </div>
+
+        <!-- Card Lokasi Kurir -->
+        <div id="cardLokasiKurirPelanggan" class="form-card" style="display:none;margin-top:12px;padding:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div style="font-size:0.8rem;font-weight:700;">
+              📍 Lokasi Kurir Dibagikan
+              <div id="txtWaktuLokasiPelanggan" style="font-size:0.72rem;color:var(--muted);"></div>
+            </div>
+            <a id="linkLokasiPelanggan" href="#" target="_blank" rel="noopener noreferrer" class="btn-install" style="text-decoration:none;">Buka Peta</a>
+          </div>
+        </div>
+      </main>
+
+      <!-- PANEL DAFTAR JADI KURIR -->
+      <section id="panelDaftar" class="panel">
+        <div class="info-banner">
+          <strong>Gabung Jadi Mitra Kurir Antarkan!</strong><br />
+          Isi data di bawah ini untuk mendaftar sebagai kurir warga. Admin akan melakukan verifikasi melalui WhatsApp.
+        </div>
+
+        <div class="form-card">
+          <div class="form-group">
+            <label for="regNama" class="field-label">Nama Lengkap / Panggilan *</label>
+            <input type="text" id="regNama" placeholder="Contoh: Andi / Pak Budi" maxlength="60" oninput="syncDaftar()" />
+          </div>
+          <div class="form-group">
+            <label for="regWa" class="field-label">Nomor WhatsApp Aktif *</label>
+            <input type="tel" id="regWa" placeholder="Contoh: 081234567890" maxlength="16" oninput="syncDaftar()" />
+          </div>
+          <div class="row-2 form-group">
+            <div>
+              <label for="regArea" class="field-label">Area Utama</label>
+              <select id="regArea" onchange="syncDaftar()">
+                <option value="Semua Area (Lembang Matene, Latodok, Garaupa Raya, Buranga, Bonto-bonto, Barumbung)">Semua Area</option>
+                <option value="Lembang Matene">Lembang Matene</option>
+                <option value="Latodok">Latodok</option>
+                <option value="Garaupa Raya">Garaupa Raya</option>
+                <option value="Buranga">Buranga</option>
+                <option value="Bonto-bonto">Bonto-bonto</option>
+                <option value="Barumbung">Barumbung</option>
+              </select>
+            </div>
+            <div>
+              <label for="regKendaraan" class="field-label">Kendaraan</label>
+              <select id="regKendaraan" onchange="syncDaftar()">
+                <option value="Motor">Motor</option>
+                <option value="Mobil / Pick Up">Mobil / Pick Up</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="regAlamat" class="field-label">Alamat / Domisili *</label>
+            <input type="text" id="regAlamat" placeholder="Contoh: Dusun Latodok dekat lapangan" maxlength="120" oninput="syncDaftar()" />
+          </div>
+          <div class="security-box">
+            <span class="security-question">Verifikasi: Berapa 4 + 3 ? *</span>
+            <input type="number" id="captchaReg" class="security-input" placeholder="?" inputmode="numeric" oninput="syncDaftar()" />
+          </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <a id="btnKirimDaftar" href="https://wa.me/6282190287779" class="btn-wa" target="_blank" rel="noopener noreferrer" onclick="return cekDaftar(event)">
+            Kirim Pendaftaran ke Admin
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= AREA KURIR / ADMIN ================= -->
+    <section id="areaKurir" style="display:none;">
+      <div class="form-card" style="margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <h2 style="font-size:1rem;font-weight:800;">Dashboard Kurir</h2>
+            <p id="infoAkunKurir" style="font-size:0.76rem;color:var(--muted);font-weight:700;">Mode Kurir</p>
+          </div>
+          <span id="badgeJumlahAntrean" class="badge-cod" style="font-size:0.75rem;padding:4px 10px;">0 Tugas</span>
+        </div>
+
+        <div class="kurir-tools">
+          <button type="button" class="tool-btn" onclick="bukaModalChat()">
+            <span class="ico">💬</span>
+            <span>Chat</span>
+            <span id="chatCountKurir" class="tool-badge">0</span>
+          </button>
+          <button type="button" class="tool-btn" onclick="bagikanLokasiKurir()">
+            <span class="ico">📍</span>
+            <span>Bagikan GPS</span>
+            <span id="statusLokasiKurir" style="font-size:0.65rem;color:var(--muted);"></span>
+          </button>
+          <button type="button" class="tool-btn" onclick="bukaPopupLaporanKurir()">
+            <span class="ico">📊</span>
+            <span>Laporan</span>
+          </button>
+        </div>
+
+        <div id="bannerMintaFotoKurir" class="notif-banner tiba" style="margin-bottom:0;">
+          📸 Pelanggan meminta foto bukti penerima pada salah satu pesanan aktif.
+        </div>
+      </div>
+
+      <div id="daftarPesananKurir"></div>
+    </section>
+
+    <footer class="footer">
+      Antarkan • Layanan Kurir &amp; Jastip Warga<br />
+      Lembang Matene • Latodok • Garaupa Raya • Buranga • Bonto-bonto • Barumbung
+    </footer>
+  </div>
+
+  <!-- MODAL GANTI PERAN / LOGIN -->
+  <div id="modalPeran" class="modal-backdrop">
+    <div class="modal-box red-popup">
+      <div class="modal-head">
+        <h3>🚨 Masuk Kurir / Admin</h3>
+        <button type="button" class="modal-close" onclick="tutupModal('modalPeran')">✕</button>
+      </div>
+      <button type="button" class="btn-wa" style="margin-bottom:14px;" onclick="setPeran('pelanggan')">👤 Masuk sebagai Pelanggan</button>
+      <div style="border-top:1px solid #fecaca;padding-top:12px;">
+        <p style="font-size:0.8rem;font-weight:800;color:#991b1b;margin-bottom:8px;">Login Kurir / Admin</p>
+        <div class="form-group">
+          <input type="text" id="loginNamaKurir" placeholder="Nama Kurir (cth: Andi)" style="border-color:#fca5a5;" />
+        </div>
+        <div class="form-group">
+          <input type="tel" id="loginWaKurir" placeholder="No. WA (Admin: 082190287779)" style="border-color:#fca5a5;" />
+        </div>
+        <button type="button" class="btn-red-login" onclick="loginKurir()">🛵 Masuk Dashboard Kurir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI PERINGATAN SEBELUM KIRIM -->
+  <div id="modalKonfirmasiKirim" class="modal-backdrop">
+    <div class="modal-box orange-popup" style="text-align:center;">
+      <div style="font-size:2.4rem;margin-bottom:6px;">⚠️</div>
+      <h3 style="font-size:1rem;font-weight:800;margin-bottom:6px;">Konfirmasi Pemesanan</h3>
+      <p style="font-size:0.82rem;color:var(--muted);font-weight:600;margin-bottom:14px;">
+        Apakah Anda yakin ingin memesan layanan <strong>Antarkan</strong> sekarang? Mohon batalkan jika tidak sengaja menekan tombol.
+      </p>
+      <div class="grid-2">
+        <button type="button" class="btn-secondary" onclick="tutupModal('modalKonfirmasiKirim')">Batal</button>
+        <button type="button" class="btn-wa" style="padding:10px;" onclick="kirimPesananKeWa()">Ya, Pesan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KURIR UNGGAH BUKTI FOTO -->
+  <div id="modalUnggahBukti" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>🎉 Paket Tiba &amp; Bukti Foto</h3>
+        <button type="button" class="modal-close" onclick="tutupModal('modalUnggahBukti')">✕</button>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted);font-weight:600;margin-bottom:10px;">
+        Lampirkan foto bukti penerima (dikompres otomatis), atau kirim status tiba terlebih dahulu.
+      </p>
+      <input type="file" id="inputFileBukti" accept="image/*" capture="environment" onchange="previewKompresFoto(event)" style="margin-bottom:10px;font-size:0.78rem;" />
+      <div id="previewBuktiWrap" style="display:none;margin-bottom:10px;border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+        <img id="previewBuktiImg" src="" alt="Preview Bukti" style="width:100%;max-height:220px;object-fit:contain;" />
+      </div>
+      <div class="grid-2">
+        <button type="button" class="btn-secondary" onclick="konfirmasiPaketTiba(false)">Tiba Tanpa Foto</button>
+        <button type="button" class="btn-wa" style="padding:10px;font-size:0.82rem;" onclick="konfirmasiPaketTiba(true)">Kirim Bukti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PELANGGAN LIHAT BUKTI & SETUJUI -->
+  <div id="modalBuktiPelanggan" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>📦 Paket Telah Tiba</h3>
+        <button type="button" class="modal-close" onclick="tutupModal('modalBuktiPelanggan')">✕</button>
+      </div>
+      <div id="isiBuktiPelanggan"></div>
+    </div>
+  </div>
+
+  <!-- MODAL LAPORAN TUGAS SELESAI -->
+  <div id="modalLaporan" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>📊 Laporan Tugas Selesai</h3>
+        <button type="button" class="modal-close" onclick="tutupModal('modalLaporan')">✕</button>
+      </div>
+      <div id="listLaporanSelesai" style="max-height:55vh;overflow-y:auto;margin-bottom:12px;"></div>
+      <button type="button" id="btnHapusLaporanAdmin" class="btn-secondary" style="display:none;background:#dc2626;color:#fff;border:none;" onclick="hapusSemuaLaporanAdmin()">
+        🗑️ Hapus Semua Laporan (Admin)
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL CHAT -->
+  <div id="modalChat" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>💬 Chat Pelanggan ↔ Kurir</h3>
+        <button type="button" class="modal-close" onclick="tutupModal('modalChat')">✕</button>
+      </div>
+      <div id="boxChatMsgs" class="chat-box"></div>
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="inpChatMsg" placeholder="Tulis pesan..." onkeydown="if(event.key==='Enter')kirimChat()" />
+        <button type="button" class="btn-install" onclick="kirimChat()">Kirim</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const ADMIN_WA = '6282190287779';
+    // Daftar nomor WA Kurir yang diizinkan login ke Dashboard Kurir (format 62...)
+    const KURIR_TERDAFTAR = [
+      '6282190287779', // Admin Utama (juga bisa akses halaman kurir)
+      '6281234567891', // Kurir 1 (silakan ganti dengan nomor asli)
+      '6281234567892', // Kurir 2
+      '6281234567893', // Kurir 3
+      '6281234567894', // Kurir 4
+      '6281234567895'  // Kurir 5
+    ];
+    const DESA_SAH = ['Lembang Matene', 'Latodok', 'Garaupa Raya', 'Buranga', 'Bonto-bonto', 'Barumbung'];
+
+    // State & Storage Keys
+    const KEY_PESANAN = 'antarkan_pesanan_list';
+    const KEY_LAPORAN = 'antarkan_laporan_selesai';
+    const KEY_CHAT = 'antarkan_chat_msgs';
+    const KEY_LOKASI = 'antarkan_lokasi_kurir';
+
+    let layanan = 'Antar Paket';
+    let ukuran = 'Ringan';
+    let bayar = 'LUNAS';
+    let pendingOrderData = null;
+    let sedangKirimPesanan = false;
+    let idPesananBuktiAktif = '';
+    let fotoBuktiSementara = '';
+
+    function normalisasiWa(wa) {
+      let n = String(wa || '').replace(/\D/g, '');
+      if (n.startsWith('0')) n = '62' + n.slice(1);
+      else if (n.startsWith('8')) n = '62' + n;
+      return n;
+    }
+
+    function showToast(pesan) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = pesan;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function formatRp(n) {
+      return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+    }
+
+    function sanitizeExternalUrl(rawUrl) {
+      const value = String(rawUrl || '').trim();
+      if (!value) return '';
+      try {
+        const parsed = new URL(value);
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+          return parsed.href;
+        }
+      } catch (e) {
+        // Fallback for bare domain/coordinate strings without scheme.
+        if (/^(www\.|maps\.google\.|goo\.gl\/|maps\.app\.goo\.gl\/)/i.test(value)) {
+          return 'https://' + value;
+        }
+      }
+      return '';
+    }
+
+    function buildMapsUrlFromPin(rawPin, desaFallback) {
+      const pin = String(rawPin || '').trim();
+      if (!pin) return '';
+      const directUrl = sanitizeExternalUrl(pin);
+      if (directUrl) return directUrl;
+      const query = desaFallback ? `${pin}, ${desaFallback}` : pin;
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+    }
+
+    function formatPinLabel(rawPin) {
+      const pin = String(rawPin || '').trim();
+      if (!pin) return '';
+      return sanitizeExternalUrl(pin) ? 'Buka Pin Maps' : `Pin: ${pin}`;
+    }
+
+    function bukaLinkAman(rawUrl, fallbackLabel) {
+      const safeUrl = sanitizeExternalUrl(rawUrl);
+      if (!safeUrl) {
+        showToast(`Link ${fallbackLabel || 'peta'} tidak valid atau belum berupa URL lengkap.`);
+        return;
+      }
+      window.open(safeUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function getList(key) {
+      try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; }
+    }
+
+    function setList(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { showToast('Penyimpanan penuh.'); }
+    }
+
+    function getRole() { return localStorage.getItem('antarkan_login_role') || ''; }
+    function getLoginNama() { return (localStorage.getItem('antarkan_login_nama') || '').trim(); }
+    function getLoginWa() { return normalisasiWa(localStorage.getItem('antarkan_login_wa') || ''); }
+    function isAdmin() { return getLoginWa() === ADMIN_WA; }
+
+    function bukaModal(id) {
+      if (id === 'modalPeran') {
+        const namaInp = document.getElementById('loginNamaKurir');
+        const waInp = document.getElementById('loginWaKurir');
+        if (namaInp && !namaInp.value) namaInp.value = (document.getElementById('gateNama')?.value || '').trim();
+        if (waInp && !waInp.value) waInp.value = (document.getElementById('gateWa')?.value || '').trim();
+      }
+      document.getElementById(id)?.classList.add('show');
+    }
+    function tutupModal(id) { document.getElementById(id)?.classList.remove('show'); }
+
+    function loginKurir() {
+      const nama = (document.getElementById('loginNamaKurir')?.value || '').trim();
+      const wa = normalisasiWa(document.getElementById('loginWaKurir')?.value || '');
+
+      if (nama.length < 2) {
+        showToast('Mohon isi Nama Kurir / Admin terlebih dahulu.');
+        return;
+      }
+      const terdaftar = wa === ADMIN_WA || KURIR_TERDAFTAR.includes(wa);
+      if (!terdaftar) {
+        showToast('🚫 Nomor WA belum terdaftar sebagai Kurir / Admin.');
+        return;
+      }
+
+      localStorage.setItem('antarkan_login_role', 'kurir');
+      localStorage.setItem('antarkan_login_nama', nama);
+      localStorage.setItem('antarkan_login_wa', wa);
+      tutupModal('modalPeran');
+      terapkanPeran();
+      showToast(wa === ADMIN_WA ? `Selamat datang Admin ${nama}!` : `Selamat datang Kurir ${nama}!`);
+    }
+
+    function setPeran(role) {
+      if (role === 'kurir') {
+        bukaModal('modalPeran');
+        return;
+      }
+      const nama = getLoginNama() || (document.getElementById('gateNama')?.value || '').trim() || 'Pelanggan';
+      const wa = getLoginWa() || normalisasiWa(document.getElementById('gateWa')?.value || '');
+      localStorage.setItem('antarkan_login_role', 'pelanggan');
+      if (nama) localStorage.setItem('antarkan_login_nama', nama);
+      if (wa) localStorage.setItem('antarkan_login_wa', wa);
+      tutupModal('modalPeran');
+      terapkanPeran();
+    }
+
+    function prosesLoginSatuPintu(tujuan) {
+      const nama = (document.getElementById('gateNama')?.value || '').trim();
+      const waRaw = (document.getElementById('gateWa')?.value || '').trim();
+      const wa = normalisasiWa(waRaw);
+
+      if (nama.length < 2) {
+        showToast('Mohon isi Nama Lengkap terlebih dahulu.');
+        return;
+      }
+      if (!wa || wa.length < 10) {
+        showToast('Mohon isi Nomor WhatsApp yang valid.');
+        return;
+      }
+
+      if (tujuan === 'kurir') {
+        const terdaftar = wa === ADMIN_WA || KURIR_TERDAFTAR.includes(wa);
+        if (!terdaftar) {
+          showToast('🚫 Nomor WA Anda belum terdaftar sebagai Kurir.');
+          return;
+        }
+        localStorage.setItem('antarkan_login_role', 'kurir');
+      } else {
+        localStorage.setItem('antarkan_login_role', 'pelanggan');
+      }
+
+      localStorage.setItem('antarkan_login_nama', nama);
+      localStorage.setItem('antarkan_login_wa', wa);
+      terapkanPeran();
+      showToast(tujuan === 'kurir'
+        ? (wa === ADMIN_WA ? `Selamat datang Admin ${nama}!` : `Selamat datang Kurir ${nama}!`)
+        : `Selamat datang, ${nama}!`
+      );
+    }
+
+    function logoutAkun() {
+      localStorage.removeItem('antarkan_login_role');
+      terapkanPeran();
+      showToast('Anda telah keluar dari akun.');
+    }
+
+    function terapkanPeran() {
+      const role = getRole();
+      const sudahLogin = role === 'pelanggan' || role === 'kurir';
+      const isKurir = role === 'kurir';
+      const nama = getLoginNama();
+      const wa = getLoginWa();
+
+      document.getElementById('areaLogin').style.display = sudahLogin ? 'none' : 'block';
+      document.getElementById('areaPelanggan').style.display = (sudahLogin && !isKurir) ? 'block' : 'none';
+      document.getElementById('areaKurir').style.display = (sudahLogin && isKurir) ? 'block' : 'none';
+      document.getElementById('btnLogoutHeader').style.display = sudahLogin ? 'inline-block' : 'none';
+
+      if (sudahLogin) {
+        document.getElementById('brandSubText').textContent = isKurir
+          ? (isAdmin() ? `Admin • ${nama}` : `Kurir • ${nama}`)
+          : `Pelanggan • ${nama}`;
+        document.getElementById('infoAkunKurir').textContent = isAdmin()
+          ? `Admin Utama (${wa}) • Akses penuh & hapus laporan`
+          : `Kurir Terdaftar (${wa})`;
+        if (!isKurir) {
+          const inpNama = document.getElementById('namaPemesan');
+          const inpWa = document.getElementById('waPemesan');
+          if (inpNama) inpNama.value = nama;
+          if (inpWa) inpWa.value = wa;
+        }
+        renderSemua();
+      } else {
+        document.getElementById('brandSubText').textContent = 'Kurir & Jastip';
+      }
+    }
+
+    function cekJamOperasional() {
+      const jam = new Date().getHours();
+      const isOn = jam >= 5 && jam < 21;
+      const dot = document.getElementById('statusDot');
+      const txt = document.getElementById('statusText');
+      const warn = document.getElementById('offWarning');
+      if (dot && txt && warn) {
+        if (isOn) {
+          dot.classList.remove('off');
+          txt.textContent = 'ON • 05.00–21.00';
+          warn.classList.remove('show');
+        } else {
+          dot.classList.add('off');
+          txt.textContent = 'OFF • 05.00–21.00';
+          warn.classList.add('show');
+        }
+      }
+    }
+
+    function hitungTarifRute(asal, tujuan, ukuranPaket) {
+      const a = String(asal || '').trim();
+      const t = String(tujuan || '').trim();
+      const isBesar = ukuranPaket === 'Besar';
+
+      if (a && t && a === t) {
+        return { mode: 'tetap', ongkir: isBesar ? null : 3000, label: isBesar ? 'Diisi Kurir (Paket Besar)' : '1 Desa (Rp 3.000)' };
+      }
+
+      const pasanganLembangLatodok =
+        (a === 'Lembang Matene' && t === 'Latodok') ||
+        (a === 'Latodok' && t === 'Lembang Matene');
+
+      if (pasanganLembangLatodok) {
+        return { mode: 'tetap', ongkir: isBesar ? null : 5000, label: isBesar ? 'Diisi Kurir (Paket Besar)' : 'Lembang - Latodok (Rp 5.000)' };
+      }
+
+      return { mode: 'kurir', ongkir: null, label: 'Diisi Kurir & Konfirmasi Pelanggan' };
+    }
+
+    function syncSemua() {
+      const hargaBarang = bayar === 'COD' ? Math.max(0, parseInt(document.getElementById('hargaBarang')?.value || '0', 10) || 0) : 0;
+      const asal = document.getElementById('wilayahAsal')?.value || 'Lembang Matene';
+      const tujuan = document.getElementById('wilayahTujuan')?.value || 'Lembang Matene';
+      const tarif = hitungTarifRute(asal, tujuan, ukuran);
+
+      document.getElementById('sumUkuran').textContent = ukuran === 'Ringan' ? 'Paket Ringan' : 'Paket Besar / Jauh';
+      document.getElementById('sumOngkir').textContent = tarif.ongkir !== null ? formatRp(tarif.ongkir) : 'Menunggu Kurir';
+      document.getElementById('sumStatus').innerHTML = bayar === 'COD'
+        ? '<span class="badge-cod">COD</span> ' + formatRp(hargaBarang)
+        : '<span class="badge-lunas">LUNAS</span> Rp 0';
+
+      if (tarif.ongkir !== null) {
+        document.getElementById('summaryHarga').textContent = formatRp(tarif.ongkir + hargaBarang);
+      } else {
+        document.getElementById('summaryHarga').textContent = hargaBarang > 0
+          ? formatRp(hargaBarang) + ' + Ongkir Kurir'
+          : 'Konfirmasi Ongkir Kurir';
+      }
+    }
+
+    function gantiTab(tab) {
+      const isPesan = tab === 'pesan';
+      document.getElementById('tabPesan').classList.toggle('active', isPesan);
+      document.getElementById('tabDaftar').classList.toggle('active', !isPesan);
+      document.getElementById('panelPesan').classList.toggle('active', isPesan);
+      document.getElementById('panelDaftar').classList.toggle('active', !isPesan);
+    }
+
+    function pilihLayanan(nama, id) {
+      layanan = nama;
+      ['srv1', 'srv2', 'srv3'].forEach((k) => document.getElementById(k)?.classList.toggle('active', k === id));
+      document.getElementById('boxTitipBelanja')?.classList.toggle('show', id === 'srv3');
+      syncSemua();
+    }
+
+    function pilihUkuran(val) {
+      ukuran = val;
+      document.getElementById('szRingan').classList.toggle('active', val === 'Ringan');
+      document.getElementById('szBesar').classList.toggle('active', val === 'Besar');
+      syncSemua();
+    }
+
+    function pilihBayar(val) {
+      bayar = val;
+      document.getElementById('payLunas').classList.toggle('active', val === 'LUNAS');
+      document.getElementById('payCod').classList.toggle('active', val === 'COD');
+      document.getElementById('boxCod').classList.toggle('show', val === 'COD');
+      syncSemua();
+    }
+
+    function simpanDataTerakhir() {
+      try {
+        localStorage.setItem('antarkan_pemesan', JSON.stringify({
+          nama: document.getElementById('namaPemesan')?.value || '',
+          wa: document.getElementById('waPemesan')?.value || '',
+          asal: document.getElementById('wilayahAsal')?.value || 'Lembang Matene',
+          tujuan: document.getElementById('wilayahTujuan')?.value || 'Lembang Matene',
+          titik: document.getElementById('titikJemput')?.value || ''
+        }));
+      } catch (e) {}
+    }
+
+    function muatDataTerakhir() {
+      try {
+        const d = JSON.parse(localStorage.getItem('antarkan_pemesan') || 'null');
+        if (!d) return;
+        if (d.nama && !getLoginNama()) document.getElementById('namaPemesan').value = d.nama;
+        if (d.wa && !getLoginWa()) document.getElementById('waPemesan').value = d.wa;
+        if (d.asal && DESA_SAH.includes(d.asal)) document.getElementById('wilayahAsal').value = d.asal;
+        if (d.tujuan && DESA_SAH.includes(d.tujuan)) document.getElementById('wilayahTujuan').value = d.tujuan;
+        if (d.titik) document.getElementById('titikJemput').value = d.titik;
+      } catch (e) {}
+    }
+
+    function cekOrder() {
+      const nama = getLoginNama();
+      const wa = getLoginWa();
+      const asal = document.getElementById('wilayahAsal')?.value || '-';
+      const tujuan = document.getElementById('wilayahTujuan')?.value || '-';
+      const titik = (document.getElementById('titikJemput')?.value || '').trim();
+      const pinJemput = (document.getElementById('pinJemputLink')?.value || '').trim();
+      const pinTujuan = (document.getElementById('pinTujuanLink')?.value || '').trim();
+      const catatan = (document.getElementById('catatan')?.value || '').trim();
+      const belanja = (document.getElementById('daftarBelanja')?.value || '').trim();
+      const hargaBarang = bayar === 'COD' ? (parseInt(document.getElementById('hargaBarang')?.value || '0', 10) || 0) : 0;
+      const cap = (document.getElementById('captchaOrder')?.value || '').trim();
+
+      if (!nama || !wa) { showToast('Silakan login terlebih dahulu.'); logoutAkun(); return; }
+      if (layanan === 'Titip Belanja' && !belanja) { showToast('Mohon isi daftar pesanan Titip Belanja.'); return; }
+      if (bayar === 'COD' && hargaBarang <= 0) { showToast('Mohon isi nominal harga barang untuk COD.'); return; }
+      if (!titik) { showToast('Mohon isi Titik Jemput / Patokan.'); return; }
+      if (cap !== '5') { showToast('Jawaban verifikasi salah. Berapa 2 + 3 ?'); return; }
+
+      pendingOrderData = { nama, wa, asal, tujuan, titik, pinJemput, pinTujuan, catatan, belanja, hargaBarang, layanan, ukuran, bayar };
+      bukaModal('modalKonfirmasiKirim');
+    }
+
+    function pinLokasiGps(jenis) {
+      const isJemput = jenis === 'jemput';
+      const inp = document.getElementById(isJemput ? 'pinJemputLink' : 'pinTujuanLink');
+      const info = document.getElementById(isJemput ? 'infoPinJemput' : 'infoPinTujuan');
+      if (!navigator.geolocation) {
+        showToast('Browser tidak mendukung GPS.');
+        return;
+      }
+      if (info) {
+        info.style.display = 'block';
+        info.textContent = '⏳ Mengambil koordinat GPS...';
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const link = `https://www.google.com/maps?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
+          if (inp) inp.value = link;
+          updatePinInfo(jenis);
+          showToast(`Pin ${isJemput ? 'titik jemput' : 'titik tujuan'} berhasil ditambahkan!`);
+        },
+        () => {
+          if (info) info.textContent = '⚠️ Izin lokasi ditolak. Anda bisa menempelkan link Google Maps.';
+          showToast('Izin lokasi ditolak.');
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function updatePinInfo(jenis) {
+      const isJemput = jenis === 'jemput';
+      const val = (document.getElementById(isJemput ? 'pinJemputLink' : 'pinTujuanLink')?.value || '').trim();
+      const desa = document.getElementById(isJemput ? 'wilayahAsal' : 'wilayahTujuan')?.value || '';
+      const info = document.getElementById(isJemput ? 'infoPinJemput' : 'infoPinTujuan');
+      if (!info) return;
+      if (val) {
+        const mapsUrl = buildMapsUrlFromPin(val, desa);
+        const isDirect = Boolean(sanitizeExternalUrl(val));
+        info.style.display = 'block';
+        if (isDirect) {
+          info.innerHTML = `✅ Pin Maps terpasang: <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--green-dark);font-weight:800;">Lihat di Maps</a>`;
+        } else {
+          info.innerHTML = `✅ Nama pin terpasang (<strong>${val}</strong>) • <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--green-dark);font-weight:800;">Cari di Maps</a>`;
+        }
+      } else {
+        info.style.display = 'none';
+      }
+    }
+
+    function kirimPesananKeWa() {
+      tutupModal('modalKonfirmasiKirim');
+      if (!pendingOrderData || sedangKirimPesanan) {
+        showToast('⏳ Pesanan sedang diproses.');
+        return;
+      }
+      sedangKirimPesanan = true;
+
+      try {
+        const d = pendingOrderData;
+        const isRingan = d.ukuran === 'Ringan';
+        const tarif = hitungTarifRute(d.asal, d.tujuan, d.ukuran);
+        const ongkirAwal = tarif.ongkir;
+        const totalTxt = ongkirAwal !== null
+          ? formatRp(ongkirAwal + d.hargaBarang)
+          : (d.hargaBarang > 0 ? formatRp(d.hargaBarang) + ' + Ongkir Kurir' : 'Menunggu Ongkir Kurir');
+        const fp = [d.wa, d.layanan, d.ukuran, d.asal, d.tujuan, d.titik, d.catatan, d.bayar, d.belanja].map(v => String(v || '').trim().toLowerCase()).join('|');
+
+        const list = getList(KEY_PESANAN);
+        const dobel = list.find(x => (x.status === 'menunggu' || x.status === 'proses' || x.status === 'menunggu_ongkir') && x.fingerprint === fp);
+        if (dobel) {
+          showToast('🚫 Orderan dobel ditolak otomatis! Pesanan sama sudah ada di antrean kurir.');
+          return;
+        }
+
+        const butuhKonfirmasiOngkir = tarif.mode === 'kurir' || ongkirAwal === null;
+        const order = {
+          id: 'ANT-' + Date.now().toString().slice(-6),
+          fingerprint: fp,
+          nama: d.nama,
+          wa: d.wa,
+          layanan: d.layanan,
+          ukuran: d.ukuran,
+          asal: d.asal,
+          tujuan: d.tujuan,
+          rute: `${d.asal} (${d.titik}) → ${d.tujuan}`,
+          pinJemput: d.pinJemput || '',
+          pinTujuan: d.pinTujuan || '',
+          catatan: d.catatan,
+          belanja: d.belanja,
+          bayar: d.bayar,
+          hargaBarang: d.hargaBarang,
+          ongkir: ongkirAwal,
+          ongkirStatus: butuhKonfirmasiOngkir ? 'belum_diisi' : 'disetujui',
+          totalTxt,
+          waktu: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+          status: 'menunggu',
+          kurirNama: '',
+          buktiFoto: '',
+          mintaFoto: false
+        };
+
+        list.unshift(order);
+        setList(KEY_PESANAN, list);
+        simpanDataTerakhir();
+        renderSemua();
+        showToast('✅ Pesanan berhasil dikirim ke antrean kurir!');
+
+        let pesan = '*PESANAN BARU - ANTARKAN*\n';
+        pesan += `Layanan: ${d.layanan}\n`;
+        if (d.layanan === 'Titip Belanja' && d.belanja) pesan += `Daftar Belanja: ${d.belanja}\n`;
+        pesan += `Ukuran: ${isRingan ? 'Paket Ringan' : 'Paket Besar / Jauh'}\n`;
+        pesan += `Ongkir: ${ongkirAwal !== null ? formatRp(ongkirAwal) + ' (' + tarif.label + ')' : 'Diisi kurir & dikonfirmasi pelanggan'}\n`;
+        pesan += `Status Barang: ${d.bayar}${d.bayar === 'COD' ? ' (' + formatRp(d.hargaBarang) + ')' : ''}\n`;
+        pesan += `Total: ${totalTxt}\n\n`;
+        pesan += `Nama: ${d.nama}\n`;
+        if (d.wa) pesan += `No. WA Pemesan: ${d.wa}\n`;
+        pesan += `Jemput: ${d.asal} (${d.titik})\n`;
+        if (d.pinJemput) pesan += `Pin Jemput: ${d.pinJemput} (${buildMapsUrlFromPin(d.pinJemput, d.asal)})\n`;
+        pesan += `Tujuan: ${d.tujuan}\n`;
+        if (d.pinTujuan) pesan += `Pin Tujuan: ${d.pinTujuan} (${buildMapsUrlFromPin(d.pinTujuan, d.tujuan)})\n`;
+        if (d.catatan) pesan += `Catatan: ${d.catatan}\n`;
+
+        window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(pesan)}`, '_blank');
+      } finally {
+        setTimeout(() => { sedangKirimPesanan = false; }, 1800);
+      }
+    }
+
+    function syncDaftar() {
+      const btn = document.getElementById('btnKirimDaftar');
+      if (!btn) return;
+      const nama = (document.getElementById('regNama')?.value || '').trim();
+      const wa = (document.getElementById('regWa')?.value || '').trim();
+      const area = document.getElementById('regArea')?.value || 'Semua Area';
+      const kendaraan = document.getElementById('regKendaraan')?.value || 'Motor';
+      const alamat = (document.getElementById('regAlamat')?.value || '').trim();
+      let pesan = `*PENDAFTARAN MITRA KURIR - ANTARKAN*\nNama: ${nama || '-'}\nNo. WA: ${wa || '-'}\nArea Utama: ${area}\nKendaraan: ${kendaraan}\nAlamat: ${alamat || '-'}\n`;
+      btn.href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(pesan)}`;
+    }
+
+    function cekDaftar(e) {
+      const nama = (document.getElementById('regNama')?.value || '').trim();
+      const wa = (document.getElementById('regWa')?.value || '').trim();
+      const alamat = (document.getElementById('regAlamat')?.value || '').trim();
+      const cap = (document.getElementById('captchaReg')?.value || '').trim();
+      if (!nama || !wa || !alamat) { showToast('Mohon lengkapi Nama, Nomor WA, dan Alamat.'); e.preventDefault(); return false; }
+      if (cap !== '7') { showToast('Jawaban verifikasi salah. Berapa 4 + 3 ?'); e.preventDefault(); return false; }
+      syncDaftar();
+      return true;
+    }
+
+    // Kurir Actions
+    function ajukanOngkirKurir(id) {
+      const inp = document.getElementById(`inpOngkir_${id}`);
+      const nilai = parseInt(inp?.value || '0', 10) || 0;
+      if (nilai <= 0) {
+        showToast('Masukkan nominal ongkir yang valid.');
+        return;
+      }
+      const list = getList(KEY_PESANAN);
+      const idx = list.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      list[idx].ongkir = nilai;
+      list[idx].ongkirStatus = 'menunggu_konfirmasi';
+      list[idx].status = 'menunggu_ongkir';
+      list[idx].totalTxt = formatRp(nilai + (list[idx].hargaBarang || 0));
+      setList(KEY_PESANAN, list);
+      renderSemua();
+      showToast(`Ongkir ${formatRp(nilai)} dikirim ke pelanggan untuk dikonfirmasi.`);
+    }
+
+    function responOngkirPelanggan(setuju) {
+      const list = getList(KEY_PESANAN);
+      const idx = list.findIndex(x => x.ongkirStatus === 'menunggu_konfirmasi');
+      if (idx === -1) return;
+      if (setuju) {
+        list[idx].ongkirStatus = 'disetujui';
+        list[idx].status = 'menunggu';
+        showToast('✅ Ongkir disetujui! Menunggu kurir memproses.');
+      } else {
+        list[idx].ongkirStatus = 'ditolak';
+        list[idx].status = 'menunggu';
+        list[idx].ongkir = null;
+        showToast('❌ Ongkir ditolak. Kurir dapat mengajukan ulang.');
+      }
+      setList(KEY_PESANAN, list);
+      renderSemua();
+    }
+
+    function terimaPesanan(id) {
+      const list = getList(KEY_PESANAN);
+      const idx = list.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      if (list[idx].ongkir === null || list[idx].ongkirStatus === 'belum_diisi' || list[idx].ongkirStatus === 'menunggu_konfirmasi') {
+        showToast('Tunggu ongkir terisi & disetujui pelanggan sebelum memproses.');
+        return;
+      }
+      list[idx].status = 'proses';
+      list[idx].kurirNama = localStorage.getItem('antarkan_login_nama') || 'Kurir';
+      setList(KEY_PESANAN, list);
+      renderSemua();
+      showToast(`Pesanan ${id} diterima!`);
+    }
+
+    function bukaModalUnggahBukti(id) {
+      idPesananBuktiAktif = id;
+      fotoBuktiSementara = '';
+      document.getElementById('inputFileBukti').value = '';
+      document.getElementById('previewBuktiWrap').style.display = 'none';
+      bukaModal('modalUnggahBukti');
+    }
+
+    function previewKompresFoto(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 600;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          fotoBuktiSementara = c.toDataURL('image/jpeg', 0.6);
+          document.getElementById('previewBuktiImg').src = fotoBuktiSementara;
+          document.getElementById('previewBuktiWrap').style.display = 'block';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function konfirmasiPaketTiba(wajibFoto) {
+      if (wajibFoto && !fotoBuktiSementara) { showToast('Pilih/potret foto bukti terlebih dahulu.'); return; }
+      const list = getList(KEY_PESANAN);
+      const idx = list.findIndex(x => x.id === idPesananBuktiAktif);
+      if (idx === -1) return;
+      list[idx].status = 'tiba';
+      if (fotoBuktiSementara) { list[idx].buktiFoto = fotoBuktiSementara; list[idx].mintaFoto = false; }
+      setList(KEY_PESANAN, list);
+      tutupModal('modalUnggahBukti');
+      renderSemua();
+      showToast(fotoBuktiSementara ? 'Bukti foto terkirim!' : 'Status tiba dikirim.');
+    }
+
+    function bukaPopupBuktiPenerima(idSpesifik) {
+      const list = getList(KEY_PESANAN);
+      const p = idSpesifik ? list.find(x => x.id === idSpesifik) : list.find(x => x.status === 'tiba');
+      if (!p) return;
+      const box = document.getElementById('isiBuktiPelanggan');
+      if (p.buktiFoto) {
+        box.innerHTML = `
+          <img src="${p.buktiFoto}" alt="Bukti" style="width:100%;max-height:240px;object-fit:contain;border-radius:12px;border:1px solid var(--border);margin-bottom:10px;" />
+          <button type="button" class="btn-wa" onclick="setujuiSelesaiPelanggan('${p.id}')">✅ Setujui &amp; Selesai</button>
+        `;
+      } else {
+        box.innerHTML = `
+          <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:12px;text-align:center;font-size:0.8rem;font-weight:700;color:#92400e;margin-bottom:10px;">
+            📷 Kurir belum mengirim foto bukti penerima.
+          </div>
+          <button type="button" class="btn-wa" style="margin-bottom:8px;background:#f59e0b;" onclick="mintaBuktiFoto('${p.id}')">📸 Minta Bukti Foto</button>
+          <button type="button" class="btn-secondary" onclick="setujuiSelesaiPelanggan('${p.id}')">Tetap Setujui &amp; Selesai</button>
+        `;
+      }
+      bukaModal('modalBuktiPelanggan');
+    }
+
+    function mintaBuktiFoto(id) {
+      const list = getList(KEY_PESANAN);
+      const idx = list.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      list[idx].mintaFoto = true;
+      setList(KEY_PESANAN, list);
+      tutupModal('modalBuktiPelanggan');
+      renderSemua();
+      showToast('Permintaan foto dikirim ke kurir!');
+    }
+
+    function setujuiSelesaiPelanggan(id) {
+      const list = getList(KEY_PESANAN);
+      const idx = list.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      list[idx].status = 'selesai';
+      list[idx].mintaFoto = false;
+      setList(KEY_PESANAN, list);
+
+      const laporan = getList(KEY_LAPORAN);
+      if (!laporan.some(l => l.id === list[idx].id)) {
+        laporan.unshift({
+          id: list[idx].id,
+          nama: list[idx].nama,
+          rute: list[idx].rute,
+          kurirNama: list[idx].kurirNama || 'Kurir',
+          totalTxt: list[idx].totalTxt,
+          adaFoto: Boolean(list[idx].buktiFoto),
+          waktu: new Date().toLocaleString('id-ID')
+        });
+        setList(KEY_LAPORAN, laporan);
+      }
+
+      tutupModal('modalBuktiPelanggan');
+      renderSemua();
+      showToast('🎉 Tugas selesai! Terima kasih.');
+    }
+
+    function bukaPopupLaporanKurir() {
+      const list = getList(KEY_LAPORAN);
+      const box = document.getElementById('listLaporanSelesai');
+      const btnHapus = document.getElementById('btnHapusLaporanAdmin');
+      if (list.length === 0) {
+        box.innerHTML = `<p style="font-size:0.8rem;color:var(--muted);text-align:center;padding:16px 0;">Belum ada laporan selesai.</p>`;
+      } else {
+        box.innerHTML = list.map(l => `
+          <div class="order-card">
+            <div class="order-head"><strong>${l.id} • ${l.nama}</strong><span style="color:var(--green-dark);font-weight:800;">${l.totalTxt}</span></div>
+            <div style="font-size:0.75rem;color:var(--muted);">${l.rute}<br/>🛵 ${l.kurirNama} • ${l.adaFoto ? '📸 Ada Foto' : 'Tanpa Foto'} • ${l.waktu}</div>
+          </div>
+        `).join('');
+      }
+      btnHapus.style.display = (isAdmin() && list.length > 0) ? 'inline-flex' : 'none';
+      bukaModal('modalLaporan');
+    }
+
+    function hapusSemuaLaporanAdmin() {
+      if (!isAdmin()) { showToast('Hanya Admin yang bisa menghapus laporan.'); return; }
+      localStorage.removeItem(KEY_LAPORAN);
+      bukaPopupLaporanKurir();
+      showToast('Semua laporan dihapus.');
+    }
+
+    function bagikanLokasiKurir() {
+      const el = document.getElementById('statusLokasiKurir');
+      if (!navigator.geolocation) { if (el) el.textContent = 'Browser tidak mendukung GPS.'; return; }
+      if (el) el.textContent = 'Mengambil GPS...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const d = { lat: pos.coords.latitude, lng: pos.coords.longitude, waktu: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) };
+          localStorage.setItem(KEY_LOKASI, JSON.stringify(d));
+          if (el) el.textContent = `✅ Lokasi dibagikan pukul ${d.waktu}`;
+          renderSemua();
+        },
+        () => { if (el) el.textContent = '⚠️ Izin lokasi ditolak.'; }
+      );
+    }
+
+    function bukaModalChat() { renderChat(); bukaModal('modalChat'); }
+    function kirimChat() {
+      const inp = document.getElementById('inpChatMsg');
+      const teks = (inp.value || '').trim();
+      if (!teks) return;
+      const role = getRole();
+      const msgs = getList(KEY_CHAT);
+      msgs.push({
+        sender: role === 'kurir' ? (localStorage.getItem('antarkan_login_nama') || 'Kurir') : 'Pelanggan',
+        role,
+        teks,
+        waktu: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+      });
+      setList(KEY_CHAT, msgs);
+      inp.value = '';
+      renderChat();
+      renderSemua();
+    }
+
+    function renderChat() {
+      const box = document.getElementById('boxChatMsgs');
+      const msgs = getList(KEY_CHAT);
+      const myRole = getRole();
+      box.innerHTML = msgs.length === 0
+        ? `<p style="font-size:0.78rem;color:var(--muted);text-align:center;margin:auto;">Belum ada pesan chat.</p>`
+        : msgs.map(m => `<div class="chat-msg ${m.role === myRole ? 'me' : 'other'}"><div class="chat-meta">${m.sender} • ${m.waktu}</div>${m.teks}</div>`).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderSemua() {
+      const list = getList(KEY_PESANAN);
+
+      // Banner Pelanggan (Biru -> Kuning -> Hijau)
+      const banner = document.getElementById('notifProsesPelanggan');
+      const judul = document.getElementById('notifProsesJudul');
+      const pesan = document.getElementById('notifProsesPesan');
+      const btn = document.getElementById('btnAksiNotifPelanggan');
+      const boxOngkir = document.getElementById('boxKonfirmasiOngkirPelanggan');
+      const teksOngkir = document.getElementById('teksKonfirmasiOngkir');
+
+      const menungguOngkir = list.find(x => x.ongkirStatus === 'menunggu_konfirmasi');
+      if (boxOngkir && teksOngkir) {
+        if (menungguOngkir) {
+          boxOngkir.style.display = 'block';
+          teksOngkir.innerHTML = `💰 <strong>Konfirmasi Ongkir Antar Desa (${menungguOngkir.id})</strong><br/>Rute: ${menungguOngkir.rute}<br/>Ongkir diajukan kurir: <strong>${formatRp(menungguOngkir.ongkir)}</strong> (Total: <strong>${menungguOngkir.totalTxt}</strong>)`;
+        } else {
+          boxOngkir.style.display = 'none';
+        }
+      }
+
+      const tiba = list.find(x => x.status === 'tiba');
+      const proses = list.find(x => x.status === 'proses');
+      const selesaiBaru = list[0]?.status === 'selesai' ? list[0] : null;
+
+      banner.className = 'notif-banner';
+      btn.style.display = 'none';
+      if (tiba) {
+        banner.classList.add('show', 'tiba');
+        judul.textContent = '📦 Paket Telah Tiba di Tujuan!';
+        pesan.textContent = tiba.buktiFoto ? 'Kurir sudah mengirim foto bukti penerima.' : 'Kurir belum mengirim foto bukti.';
+        btn.style.display = 'inline-block';
+        btn.onclick = () => bukaPopupBuktiPenerima(tiba.id);
+      } else if (proses) {
+        banner.classList.add('show');
+        judul.textContent = '🛵 Pesanan Sedang Diproses';
+        pesan.textContent = `Pesanan ${proses.id} sedang diantar oleh ${proses.kurirNama || 'Kurir'}.`;
+      } else if (selesaiBaru) {
+        banner.classList.add('show', 'selesai');
+        judul.textContent = '✅ Tugas Telah Selesai';
+        pesan.textContent = `Pesanan ${selesaiBaru.id} telah disetujui selesai.`;
+      }
+
+      // Daftar Kurir (Filter anti-dobel)
+      const boxKurir = document.getElementById('daftarPesananKurir');
+      const seen = new Set();
+      const aktif = list.filter(x => {
+        if (x.status === 'selesai') return false;
+        const k = x.fingerprint || x.id;
+        if (seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
+      document.getElementById('badgeJumlahAntrean').textContent = `${aktif.length} Tugas`;
+      document.getElementById('bannerMintaFotoKurir').classList.toggle('show', aktif.some(x => x.mintaFoto));
+
+      boxKurir.innerHTML = aktif.length === 0
+        ? `<p style="font-size:0.8rem;color:var(--muted);text-align:center;padding:16px 0;">Tidak ada antrean aktif.</p>`
+        : aktif.map(p => `
+          <div class="order-card ${p.mintaFoto ? 'warn' : ''}">
+            <div class="order-head">
+              <div><strong>${p.id} • ${p.nama}</strong><div style="font-size:0.72rem;color:var(--muted);">${p.layanan} (${p.ukuran})</div></div>
+              <span class="order-status ${p.status}">${p.status}</span>
+            </div>
+            <div class="order-meta">
+              📍 ${p.rute}<br/>
+              ${(p.pinJemput || p.pinTujuan)
+                ? `<span class="pin-route-gap">🗺️ ${p.pinJemput ? `<a href="${buildMapsUrlFromPin(p.pinJemput, p.asal)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary-dark);font-weight:800;">Jemput: ${p.pinJemput}</a>` : ''}${p.pinTujuan ? `<a href="${buildMapsUrlFromPin(p.pinTujuan, p.tujuan)}" target="_blank" rel="noopener noreferrer" style="color:var(--green-dark);font-weight:800;">Tujuan: ${p.pinTujuan}</a>` : ''}</span><br/>`
+                : ''}
+              ${p.belanja ? `🛒 ${p.belanja}<br/>` : ''}
+              ${p.catatan ? `📝 ${p.catatan}<br/>` : ''}
+              💰 ${p.totalTxt} (${p.bayar}) • 🕒 ${p.waktu}
+              ${p.kurirNama ? `<br/>🛵 Kurir: <strong>${p.kurirNama}</strong>` : ''}
+            </div>
+            ${(p.ongkir === null || p.ongkirStatus === 'belum_diisi' || p.ongkirStatus === 'ditolak')
+              ? `<div class="ongkir-box">
+                  <div style="font-size:0.74rem;font-weight:800;color:#9a3412;margin-bottom:6px;">
+                    ${p.ongkirStatus === 'ditolak' ? '⚠️ Ongkir sebelumnya ditolak pelanggan. Isi ulang:' : '💰 Isi Ongkir Antar Desa (Konfirmasi Pelanggan):'}
+                  </div>
+                  <div style="display:flex;gap:6px;">
+                    <input type="number" id="inpOngkir_${p.id}" placeholder="Contoh: 10000" inputmode="numeric" style="padding:8px 10px;font-size:0.8rem;" />
+                    <button type="button" class="btn-install" onclick="ajukanOngkirKurir('${p.id}')">Kirim</button>
+                  </div>
+                </div>`
+              : (p.ongkirStatus === 'menunggu_konfirmasi'
+                ? `<div class="ongkir-box" style="font-size:0.75rem;font-weight:800;color:#92400e;">⏳ Menunggu konfirmasi ongkir (${formatRp(p.ongkir)}) dari pelanggan...</div>`
+                : '')}
+            ${p.status === 'menunggu'
+              ? `<button type="button" class="btn-wa" style="padding:10px;font-size:0.82rem;" onclick="terimaPesanan('${p.id}')">✅ Terima Pesanan</button>`
+              : (p.status === 'proses' || p.status === 'tiba'
+                ? `<button type="button" class="btn-wa" style="padding:10px;font-size:0.82rem;background:#f59e0b;" onclick="bukaModalUnggahBukti('${p.id}')">🎉 Paket Tiba / Foto Bukti</button>`
+                : '')}
+          </div>
+        `).join('');
+
+      // Chat Badge
+      const c = getList(KEY_CHAT).length;
+      document.getElementById('chatCountPelanggan').textContent = c > 0 ? `(${c})` : '';
+      const ck = document.getElementById('chatCountKurir');
+      ck.textContent = c;
+      ck.classList.toggle('show', c > 0);
+
+      // Lokasi Kurir di Pelanggan
+      const rawLok = localStorage.getItem(KEY_LOKASI);
+      const cardLok = document.getElementById('cardLokasiKurirPelanggan');
+      if (rawLok) {
+        const d = JSON.parse(rawLok);
+        const lat = Number(d.lat);
+        const lng = Number(d.lng);
+        const mapsUrl = Number.isFinite(lat) && Number.isFinite(lng)
+          ? `https://www.google.com/maps?q=${lat},${lng}`
+          : '';
+        document.getElementById('txtWaktuLokasiPelanggan').textContent = `Diperbarui pukul ${d.waktu}`;
+        const linkEl = document.getElementById('linkLokasiPelanggan');
+        if (mapsUrl) {
+          linkEl.href = mapsUrl;
+          linkEl.style.display = 'inline-block';
+        } else {
+          linkEl.removeAttribute('href');
+          linkEl.style.display = 'none';
+        }
+        cardLok.style.display = 'block';
+      } else {
+        cardLok.style.display = 'none';
+      }
+    }
+
+    let deferredPrompt = null;
+    function initPWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#f97316"/><rect x="26" y="26" width="140" height="140" rx="28" fill="#ffffff"/><g transform="translate(36 32) scale(1.2)"><rect x="37" y="42" width="13" height="12" rx="2" fill="#fff" stroke="#0f172a" stroke-width="2.5"/><circle cx="54" cy="49" r="6" fill="#f97316" stroke="#0f172a" stroke-width="2.2"/><path d="M35 45 C35 30, 62 30, 65 46" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M33 48 L29 82 C29 85 32 87 36 87 L62 88 C66 88 69 85 69 81 L66 49 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2.8" stroke-linejoin="round"/><path d="M58 49 L66 49 L69 81 C69 85 66 88 62 88 L59 88 Z" fill="#f97316" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/><path d="M36 50 C36 33, 59 31, 61 50" stroke="#f97316" stroke-width="4" stroke-linecap="round" fill="none"/></g></svg>`;
+      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+      document.getElementById('pwaIcon').href = iconUrl;
+      document.getElementById('appleIcon').href = iconUrl;
+      const manifest = {
+        name: 'Antarkan - Kurir & Jastip',
+        short_name: 'Antarkan',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#fff7ed',
+        theme_color: '#f97316',
+        icons: [{ src: iconUrl, sizes: '192x192', type: 'image/svg+xml' }]
+      };
+      document.getElementById('pwaManifest').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById('pwaBanner')?.classList.add('show');
+      });
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        document.getElementById('pwaBanner')?.classList.remove('show');
+        showToast('Aplikasi Antarkan berhasil dipasang!');
+      });
+    }
+
+    async function pasangPWA() {
+      if (!deferredPrompt) { showToast('Buka menu browser lalu pilih "Tambahkan ke layar utama".'); return; }
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('pwaBanner')?.classList.remove('show');
+    }
+
+    window.addEventListener('storage', renderSemua);
+    window.addEventListener('DOMContentLoaded', () => {
+      cekJamOperasional();
+      muatDataTerakhir();
+      syncSemua();
+      syncDaftar();
+      initPWA();
+      terapkanPeran();
+    });
+  </script>
+</body>
+</html>
